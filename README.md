@@ -46,3 +46,34 @@ EDA figures and IQR fences use observations before 1 June 2010 only. Rolling
 feature windows allow 18 of 24 or 126 of 168 preceding valid hourly targets;
 the generated forecast-horizon availability table marks which lag and rolling
 features can be constructed without forecast-period observations.
+
+## Phase 2: day types and abnormal days
+
+Run the training-only clustering and anomaly comparison after Phase 1:
+
+```powershell
+python -m src.day_analysis
+```
+
+Only complete 24-hour days enter the analysis; incomplete days are listed in
+`data/processed/daily_curve_quality.csv` and excluded rather than imputed.
+Raw-magnitude and daily-normalized shape curves are compared for k=2, 3, and 4
+using K-means and Ward hierarchical clustering. `StandardScaler`, clustering,
+DBSCAN, PCA, and Isolation Forest are fit on complete days before 1 June 2010.
+Later complete days use only the training scaler and fitted models: K-means
+predicts directly, hierarchical clustering assigns to the nearest
+training-cluster centroid, PCA-DBSCAN flags a day if it is farther than `eps`
+from every training core day, and Isolation Forest predicts with its training
+fit. DBSCAN settings are selected on training days to target about 5% noise
+(within the requested 1-10% range); the sweep compares raw and PCA-reduced
+spaces and several `min_samples` values.
+
+Phase 2 writes comparison tables and day labels to `data/processed/`, including
+`day_clusters.csv` for the selected day-type method, plus diagnostic PNGs under
+`reports/figures/`. Weekday/weekend, month, and season shares are computed on
+training days and saved for every k/representation/method candidate. To refit
+the selected scaler and clustering model inside a later time-series fold, pass
+that fold's complete-day curves and the selected configuration to
+`fit_chosen_day_clustering` in `src/day_analysis.py`. Detector comparisons
+report counts and agreement only; there is no anomaly ground-truth accuracy
+score.

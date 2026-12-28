@@ -1,0 +1,4 @@
+period,complete_days,dbscan_flagged,isolation_forest_flagged,both_flagged,neither_flagged,disagreement,agreement_percent,jaccard_flagged_set
+training,1194,59,138,58,1055,81,93.21608040201005,0.4172661870503597
+post_test_start,164,4,8,4,156,4,97.5609756097561,0.5
+all_complete_days,1358,63,146,62,1211,85,93.74079528718704,0.4217687074829932

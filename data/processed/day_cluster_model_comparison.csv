@@ -1,0 +1,5 @@
+representation,method,config_id,k,silhouette,davies_bouldin,min_cluster_days,max_cluster_days,smallest_cluster_fraction,training_days,selected_for_day_clusters_csv
+magnitude,hierarchical,magnitude_hierarchical_k2,2,0.1605523501169464,2.4817876041351816,483,711,0.4045226130653266,1194,False
+magnitude,kmeans,magnitude_kmeans_k2,2,0.20143519233809712,2.0486199148213493,433,761,0.3626465661641541,1194,True
+shape,hierarchical,shape_hierarchical_k2,2,0.19201519533882402,2.3372413853756835,215,979,0.1800670016750419,1194,False
+shape,kmeans,shape_kmeans_k2,2,0.12935976472979144,2.6037345857385192,523,671,0.4380234505862647,1194,False

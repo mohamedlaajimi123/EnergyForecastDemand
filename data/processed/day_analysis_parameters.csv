@@ -1,0 +1,22 @@
+parameter,value
+test_start,2010-06-01
+training_complete_days,1194
+post_test_start_complete_days,164
+hourly_scaler,"StandardScaler, fit on training days"
+cluster_candidate_k,"2, 3, 4"
+cluster_representations,magnitude and daily-energy-normalized shape
+selected_cluster_config_id,magnitude_kmeans_k2
+selected_cluster_representation,magnitude
+selected_cluster_method,kmeans
+selected_cluster_k,2
+dbscan_space,pca_90
+dbscan_eps,4.4201824549561985
+dbscan_min_samples,10
+dbscan_neighbor_distance_quantile,0.9
+dbscan_training_noise_percent,4.941373534338359
+dbscan_noise_target_percent,5.0
+dbscan_pca_components,14
+dbscan_variance_kept,0.9099450220132781
+isolation_forest_contamination,auto
+isolation_forest_trees,300
+random_state,42
