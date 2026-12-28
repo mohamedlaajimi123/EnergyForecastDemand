@@ -1,3 +1,11 @@
+---
+title: Household Energy Forecasting
+sdk: gradio
+sdk_version: "5.50.0"
+python_version: "3.12"
+app_file: app/app.py
+---
+
 # EnergyForecastDemand
 
 ## Python environment setup (Windows)
@@ -104,3 +112,63 @@ model)` in `src/forecast.py` accepts hourly history with an `energy_kwh` column
 and a model name (`ridge` or `lightgbm`); it returns the next 24 timestamps,
 forecast, and interval columns. Ridge interval values are null; LightGBM's
 lower and upper values come from its fitted 0.1 and 0.9 quantile estimators.
+
+## Phase 4: Gradio app and Hugging Face Spaces
+
+Run the app locally from the repository root after Phases 1-3 artifacts are
+present:
+
+```powershell
+.\.venv\Scripts\python.exe app\app.py
+```
+
+Open `http://127.0.0.1:7860`. The app loads saved model bundles and processed
+history; it performs inference for the selected date without fitting models
+or downloading the source dataset. Forecast, classification, and sub-meter
+features use only observations before that date plus known calendar values.
+The date picker includes every calendar date in the test period. If some or
+all actual target readings are missing, the app still forecasts when prior
+history is available and explicitly marks actuals as unavailable or partial.
+Forecast energy is floored at zero for display. Meter predictions are clipped
+at zero; when their sum exceeds the nonnegative forecast total, the three
+meter values are proportionally scaled and `Other` is the remaining amount.
+The allocation therefore has no negative shares and sums to the displayed
+nonnegative forecast total.
+
+`scripts/prepare_space_snapshot.py` builds a clean upload folder containing
+only the app, its source modules, the processed CSVs it reads, and the saved
+models. It maps `README-space.md` and `requirements-space.txt` to the filenames
+that Spaces expects. It does not copy Git history, `.git`, `.venv`, raw data,
+notebooks, tests, reports, or unused processed files.
+
+To prepare and test the exact snapshot before publishing, run these commands
+from the repository root in PowerShell:
+
+```powershell
+$snapshot = Join-Path $env:TEMP ("energyforecast-space-" + [guid]::NewGuid().ToString("N"))
+.\.venv\Scripts\python.exe scripts\prepare_space_snapshot.py $snapshot
+$env:PORT = "7861"
+& .\.venv\Scripts\python.exe "$snapshot\app\app.py"
+```
+
+Open `http://127.0.0.1:7861` and confirm the app loads. Stop the local server
+with Ctrl+C before publishing. The snapshot builder refuses a non-empty
+destination so it will not silently overwrite an existing folder.
+It also rejects model files that are still Git LFS pointers; if necessary,
+run `git lfs pull` first so the real model files are present in the worktree.
+
+To publish without transferring GitHub history, authenticate and upload that
+folder directly with the Hugging Face CLI. Create or select the intended
+Gradio Space first; `--delete="*"` replaces its existing root contents with
+this curated snapshot.
+
+```powershell
+hf auth login
+$repoId = "your-account/your-space"
+hf upload --repo-type=space --delete="*" --commit-message="Publish clean app snapshot" $repoId $snapshot .
+```
+
+Authentication stays in the local CLI; never put tokens in this repository or
+chat. This uses a snapshot upload, not a Git remote or `git push`, and does not
+rewrite GitHub history. Hugging Face CLI handles transferring the model files;
+the included three model files total about 63 MiB.

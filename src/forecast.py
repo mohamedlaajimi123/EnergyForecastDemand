@@ -1806,16 +1806,24 @@ def predict_24h(
     history: pd.DataFrame,
     date: str | pd.Timestamp,
     model: str | Path | dict[str, Any],
+    variant: str | None = None,
 ) -> pd.DataFrame:
     """Forecast the next 24 hours without reading any post-origin observations."""
-    artifact, variant = _load_forecast_artifact(model)
+    artifact, selected_variant = _load_forecast_artifact(model)
+    if variant is not None:
+        if variant in artifact["selected_variants"]:
+            selected_variant = artifact["selected_variants"][variant]
+        elif variant in artifact["variants"]:
+            selected_variant = variant
+        else:
+            raise ValueError(f"Unknown forecast model or variant: {variant}")
     data = _read_hourly(history)
     origin = pd.Timestamp(date).normalize()
     available_history = data.loc[data.index < origin].copy()
     if available_history.empty:
         raise ValueError("History must contain observations before the forecast date")
     base = build_origin_features(available_history, [origin])
-    entry = artifact["variants"][variant]
+    entry = artifact["variants"][selected_variant]
     with_cluster = bool(entry["cluster_feature"])
     if with_cluster:
         cluster_value = _prediction_cluster(available_history, origin, artifact)
