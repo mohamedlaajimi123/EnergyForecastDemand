@@ -1,0 +1,13 @@
+task,variant,selected_for_cluster_setting,selected_overall_for_model,parameters,cluster_feature,cv_primary_score,primary_score_name
+forecast,lightgbm_without_cluster,True,True,"{""n_estimators"": 240, ""num_leaves"": 15}",False,0.49119569344563835,mean_mae
+forecast,lightgbm_with_cluster,True,False,"{""n_estimators"": 240, ""num_leaves"": 15}",True,0.4915255106006265,mean_mae
+forecast,ridge_without_cluster,True,False,"{""alpha"": 100.0}",False,0.5560096263862175,mean_mae
+forecast,ridge_with_cluster,True,True,"{""alpha"": 100.0}",True,0.5553326463549665,mean_mae
+classification,lightgbm_without_cluster,True,False,"{""n_estimators"": 120, ""num_leaves"": 15}",False,0.5003485303409687,macro_f1
+classification,lightgbm_with_cluster,True,True,"{""n_estimators"": 120, ""num_leaves"": 15}",True,0.5006362061842774,macro_f1
+classification,random_forest_without_cluster,True,False,"{""max_depth"": 10, ""n_estimators"": 60}",False,0.4982987634840317,macro_f1
+classification,random_forest_with_cluster,True,True,"{""max_depth"": 12, ""n_estimators"": 100}",True,0.4985317171219399,macro_f1
+submeter,random_forest_without_cluster,True,True,"{""max_depth"": 10, ""n_estimators"": 100}",False,171.03331983810278,mean_mae
+submeter,random_forest_with_cluster,True,False,"{""max_depth"": 10, ""n_estimators"": 100}",True,171.172665555202,mean_mae
+submeter,ridge_without_cluster,True,True,"{""alpha"": 100.0}",False,186.64497229375422,mean_mae
+submeter,ridge_with_cluster,True,False,"{""alpha"": 100.0}",True,186.89073936376562,mean_mae

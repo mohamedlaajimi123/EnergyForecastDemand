@@ -1,0 +1,28 @@
+task,model,cluster_feature,setting,fold,validation_start,primary_score_name,primary_score,observations
+classification,same_hour_last_week,False,previous-week target mapped to fold thresholds,1,2007-11-02,macro_f1,0.4590486068016633,7141
+classification,random_forest,False,"{""max_depth"": 10, ""n_estimators"": 60}",1,2007-11-02,macro_f1,0.5010487506792136,7152
+classification,random_forest,False,"{""max_depth"": 12, ""n_estimators"": 100}",1,2007-11-02,macro_f1,0.4925873489944679,7152
+classification,random_forest,True,"{""max_depth"": 10, ""n_estimators"": 60}",1,2007-11-02,macro_f1,0.49936504687901895,7152
+classification,random_forest,True,"{""max_depth"": 12, ""n_estimators"": 100}",1,2007-11-02,macro_f1,0.49564833903825345,7152
+classification,lightgbm,False,"{""n_estimators"": 120, ""num_leaves"": 15}",1,2007-11-02,macro_f1,0.5009592588597279,7152
+classification,lightgbm,False,"{""n_estimators"": 240, ""num_leaves"": 15}",1,2007-11-02,macro_f1,0.48978267149445076,7152
+classification,lightgbm,True,"{""n_estimators"": 120, ""num_leaves"": 15}",1,2007-11-02,macro_f1,0.49966444123409526,7152
+classification,lightgbm,True,"{""n_estimators"": 240, ""num_leaves"": 15}",1,2007-11-02,macro_f1,0.4842674809226153,7152
+classification,same_hour_last_week,False,previous-week target mapped to fold thresholds,2,2008-09-07,macro_f1,0.3992064197909456,7076
+classification,random_forest,False,"{""max_depth"": 10, ""n_estimators"": 60}",2,2008-09-07,macro_f1,0.48438624732929914,7152
+classification,random_forest,False,"{""max_depth"": 12, ""n_estimators"": 100}",2,2008-09-07,macro_f1,0.4854703224841581,7152
+classification,random_forest,True,"{""max_depth"": 10, ""n_estimators"": 60}",2,2008-09-07,macro_f1,0.4871914215567901,7152
+classification,random_forest,True,"{""max_depth"": 12, ""n_estimators"": 100}",2,2008-09-07,macro_f1,0.491551723340652,7152
+classification,lightgbm,False,"{""n_estimators"": 120, ""num_leaves"": 15}",2,2008-09-07,macro_f1,0.48409715432854183,7152
+classification,lightgbm,False,"{""n_estimators"": 240, ""num_leaves"": 15}",2,2008-09-07,macro_f1,0.4878385676954745,7152
+classification,lightgbm,True,"{""n_estimators"": 120, ""num_leaves"": 15}",2,2008-09-07,macro_f1,0.4879591648042061,7152
+classification,lightgbm,True,"{""n_estimators"": 240, ""num_leaves"": 15}",2,2008-09-07,macro_f1,0.4859213770410859,7152
+classification,same_hour_last_week,False,previous-week target mapped to fold thresholds,3,2009-07-21,macro_f1,0.4334984697547072,7037
+classification,random_forest,False,"{""max_depth"": 10, ""n_estimators"": 60}",3,2009-07-21,macro_f1,0.5094612924435824,7152
+classification,random_forest,False,"{""max_depth"": 12, ""n_estimators"": 100}",3,2009-07-21,macro_f1,0.5041714678895308,7152
+classification,random_forest,True,"{""max_depth"": 10, ""n_estimators"": 60}",3,2009-07-21,macro_f1,0.5076761317929867,7152
+classification,random_forest,True,"{""max_depth"": 12, ""n_estimators"": 100}",3,2009-07-21,macro_f1,0.5083950889869143,7152
+classification,lightgbm,False,"{""n_estimators"": 120, ""num_leaves"": 15}",3,2009-07-21,macro_f1,0.5159891778346363,7152
+classification,lightgbm,False,"{""n_estimators"": 240, ""num_leaves"": 15}",3,2009-07-21,macro_f1,0.515260279597491,7152
+classification,lightgbm,True,"{""n_estimators"": 120, ""num_leaves"": 15}",3,2009-07-21,macro_f1,0.5142850125145308,7152
+classification,lightgbm,True,"{""n_estimators"": 240, ""num_leaves"": 15}",3,2009-07-21,macro_f1,0.513313710344978,7152

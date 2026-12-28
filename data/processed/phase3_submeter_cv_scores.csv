@@ -1,0 +1,34 @@
+task,model,cluster_feature,setting,fold,validation_start,primary_score_name,primary_score,observations
+submeter,same_hour_last_week,False,same hour one week earlier,1,2007-11-02,mean_mae,175.4812117817299,7141
+submeter,ridge,False,"{""alpha"": 1.0}",1,2007-11-02,mean_mae,189.28430120977282,7152
+submeter,ridge,False,"{""alpha"": 10.0}",1,2007-11-02,mean_mae,189.25002128868925,7152
+submeter,ridge,False,"{""alpha"": 100.0}",1,2007-11-02,mean_mae,189.05347289124074,7152
+submeter,ridge,True,"{""alpha"": 1.0}",1,2007-11-02,mean_mae,189.50115185616383,7152
+submeter,ridge,True,"{""alpha"": 10.0}",1,2007-11-02,mean_mae,189.47326470884877,7152
+submeter,ridge,True,"{""alpha"": 100.0}",1,2007-11-02,mean_mae,189.28408607796402,7152
+submeter,random_forest,False,"{""max_depth"": 8, ""n_estimators"": 60}",1,2007-11-02,mean_mae,178.1537617156963,7152
+submeter,random_forest,False,"{""max_depth"": 10, ""n_estimators"": 100}",1,2007-11-02,mean_mae,178.89851803653332,7152
+submeter,random_forest,True,"{""max_depth"": 8, ""n_estimators"": 60}",1,2007-11-02,mean_mae,177.80189766058447,7152
+submeter,random_forest,True,"{""max_depth"": 10, ""n_estimators"": 100}",1,2007-11-02,mean_mae,179.16266813166519,7152
+submeter,same_hour_last_week,False,same hour one week earlier,2,2008-09-07,mean_mae,174.71339739966083,7076
+submeter,ridge,False,"{""alpha"": 1.0}",2,2008-09-07,mean_mae,187.8942744383694,7152
+submeter,ridge,False,"{""alpha"": 10.0}",2,2008-09-07,mean_mae,187.88606100433958,7152
+submeter,ridge,False,"{""alpha"": 100.0}",2,2008-09-07,mean_mae,187.85406306875302,7152
+submeter,ridge,True,"{""alpha"": 1.0}",2,2008-09-07,mean_mae,188.38874549736497,7152
+submeter,ridge,True,"{""alpha"": 10.0}",2,2008-09-07,mean_mae,188.37350541822852,7152
+submeter,ridge,True,"{""alpha"": 100.0}",2,2008-09-07,mean_mae,188.28625762919418,7152
+submeter,random_forest,False,"{""max_depth"": 8, ""n_estimators"": 60}",2,2008-09-07,mean_mae,173.33486001778866,7152
+submeter,random_forest,False,"{""max_depth"": 10, ""n_estimators"": 100}",2,2008-09-07,mean_mae,172.9940192968755,7152
+submeter,random_forest,True,"{""max_depth"": 8, ""n_estimators"": 60}",2,2008-09-07,mean_mae,173.20673957291373,7152
+submeter,random_forest,True,"{""max_depth"": 10, ""n_estimators"": 100}",2,2008-09-07,mean_mae,173.15330543771088,7152
+submeter,same_hour_last_week,False,same hour one week earlier,3,2009-07-21,mean_mae,171.7921462744541,7037
+submeter,ridge,False,"{""alpha"": 1.0}",3,2009-07-21,mean_mae,183.04309907524532,7152
+submeter,ridge,False,"{""alpha"": 10.0}",3,2009-07-21,mean_mae,183.04143468096584,7152
+submeter,ridge,False,"{""alpha"": 100.0}",3,2009-07-21,mean_mae,183.02738092126893,7152
+submeter,ridge,True,"{""alpha"": 1.0}",3,2009-07-21,mean_mae,183.1254331436924,7152
+submeter,ridge,True,"{""alpha"": 10.0}",3,2009-07-21,mean_mae,183.12297049065265,7152
+submeter,ridge,True,"{""alpha"": 100.0}",3,2009-07-21,mean_mae,183.10187438413868,7152
+submeter,random_forest,False,"{""max_depth"": 8, ""n_estimators"": 60}",3,2009-07-21,mean_mae,163.19933781553564,7152
+submeter,random_forest,False,"{""max_depth"": 10, ""n_estimators"": 100}",3,2009-07-21,mean_mae,161.20742218089956,7152
+submeter,random_forest,True,"{""max_depth"": 8, ""n_estimators"": 60}",3,2009-07-21,mean_mae,163.23695092647918,7152
+submeter,random_forest,True,"{""max_depth"": 10, ""n_estimators"": 100}",3,2009-07-21,mean_mae,161.20202309622996,7152

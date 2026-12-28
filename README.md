@@ -77,3 +77,30 @@ that fold's complete-day curves and the selected configuration to
 `fit_chosen_day_clustering` in `src/day_analysis.py`. Detector comparisons
 report counts and agreement only; there is no anomaly ground-truth accuracy
 score.
+
+## Phase 3: supervised models
+
+After Phases 1 and 2, run expanding-window `TimeSeriesSplit` model selection
+and one final evaluation on complete target days starting 1 June 2010:
+
+```powershell
+python -m src.forecast
+```
+
+Every model receives only energy history available before its forecast origin,
+known calendar values, and, for cluster-feature variants, the previous
+complete day's cluster. An incomplete previous day is encoded as `unknown`.
+The fold's scaler and day clusterer are fitted only on its training days;
+model imputers, level thresholds, and estimators are also fitted per fold.
+Global intensity, voltage, reactive power, and sub-meter measurements are not
+model inputs. The comparison includes a same-hour-last-week baseline for
+forecasting, hourly levels, and each sub-meter target.
+
+Phase 3 writes cross-validation and test metrics, per-horizon forecast errors,
+classification reports, quantile scores, and test predictions under
+`data/processed/`. The trained forecast, classification, and multi-output
+sub-meter model bundles are saved under `models/`. `predict_24h(history, date,
+model)` in `src/forecast.py` accepts hourly history with an `energy_kwh` column
+and a model name (`ridge` or `lightgbm`); it returns the next 24 timestamps,
+forecast, and interval columns. Ridge interval values are null; LightGBM's
+lower and upper values come from its fitted 0.1 and 0.9 quantile estimators.

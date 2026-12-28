@@ -1,0 +1,5 @@
+level,lower_inclusive_kwh,upper_exclusive_kwh
+Low,-inf,0.3399
+Medium,0.3399,0.81285
+High,0.81285,1.5963833333333333
+Peak,1.5963833333333333,inf
