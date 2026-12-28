@@ -2,7 +2,7 @@
 
 - The GitHub repository was empty when inspected. The local workspace was connected to `origin` on the task branch `setup-python-environment` without overwriting repository content.
 - The user's project workflow and environment requirements are recorded in `.github/copilot-instructions.md`.
-- Phase 0 is not accepted. No commit or push has been made, and Phase 1 has not started.
+- Phase 0 was accepted. Bootstrap commit `36d50b7` created remote `main`; setup commit `50a6f96` is pushed to `setup-python-environment`. The task branch is not merged and awaits separate user confirmation. Phase 1 has not started.
 - Project dependencies are installed only in `.venv`; the Jupyter kernel specification is registered inside that environment.
 - After pin changes, the registered kernel executed imports for every direct dependency and reported the `.venv` Python executable.
 - `.vscode/settings.json` uses `${workspaceFolder}` for its interpreter path; it contains no machine-specific absolute paths.
