@@ -1,0 +1,8 @@
+column,question_mark_count,missing_after_numeric_parse,missing_percent,negative_values_replaced
+Global_active_power,25979,25979,1.2518437457686005,0
+Global_reactive_power,25979,25979,1.2518437457686005,0
+Voltage,25979,25979,1.2518437457686005,0
+Global_intensity,25979,25979,1.2518437457686005,0
+Sub_metering_1,25979,25979,1.2518437457686005,0
+Sub_metering_2,25979,25979,1.2518437457686005,0
+Sub_metering_3,0,25979,1.2518437457686005,0

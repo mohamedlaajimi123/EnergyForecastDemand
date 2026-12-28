@@ -1,0 +1,8 @@
+column,q1,q3,lower_iqr_fence,upper_iqr_fence,training_rows_used_for_fences,candidate_count,candidate_count_all_data,candidate_values_retained
+Global_active_power,0.31,1.548,-1.547,3.4050000000000002,1817676,86187,91429,True
+Global_reactive_power,0.046,0.192,-0.17300000000000004,0.41100000000000003,1817676,34438,41329,True
+Voltage,238.88,242.92,232.82,248.97999999999996,1817676,38969,41949,True
+Global_intensity,1.4,6.4,-6.1,13.9,1817676,94997,100961,True
+Sub_metering_1,0.0,0.0,0.0,0.0,1817676,150299,169105,True
+Sub_metering_2,0.0,1.0,-1.5,2.5,1817676,71744,77151,True
+Sub_metering_3,0.0,17.0,-25.5,42.5,1817676,0,0,True

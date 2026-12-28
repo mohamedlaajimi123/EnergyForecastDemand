@@ -28,3 +28,21 @@ These directories are ignored by Git.
 
 For a Gradio Hugging Face Space, set `python_version: 3.12` in the Space
 README YAML metadata; Spaces otherwise defaults to Python 3.10.
+
+## Phase 1: data preparation and EDA
+
+Run the unit tests and open the notebook from the repository root:
+
+```powershell
+python -m unittest discover -s tests -v
+jupyter lab notebooks/phase1_data_preparation_eda.ipynb
+```
+
+The notebook writes hourly features and quality tables under `data/processed/`
+and static EDA figures under `reports/figures/`. The loader tries `ucimlrepo`
+first and, if needed, reads the official ZIP fallback in memory; it does not
+save raw data. Any manually added raw files belong under ignored `data/raw/`.
+EDA figures and IQR fences use observations before 1 June 2010 only. Rolling
+feature windows allow 18 of 24 or 126 of 168 preceding valid hourly targets;
+the generated forecast-horizon availability table marks which lag and rolling
+features can be constructed without forecast-period observations.
